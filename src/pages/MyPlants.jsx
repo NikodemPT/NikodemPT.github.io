@@ -3,7 +3,7 @@
 import { useState } from 'react'
 
 function MyPlants({ plants, setPlants }) {
-// Stan przechowujący tekst wpisany przez użytkownika w formularzu.
+// Stan przechowujący tekst wpisany przez użytkownika w formularzu
     const [plantName, setPlantName] = useState('')
 
 function addPlant(event) {
@@ -15,8 +15,8 @@ function addPlant(event) {
     if (plantName.trim() === '') return
 
     const newPlant = {
-      id: Date.now(), // Unikalny identyfikator oparty na aktualnym czasie.
-      name: plantName.trim() // Nazwa rośliny bez zbędnych spacji.
+      id: Date.now(), // Unikalny identyfikator oparty na aktualnym czasie
+      name: plantName.trim() // Nazwa rośliny bez zbędnych spacji
 }
 
     setPlants(currentPlants => [...currentPlants, newPlant])

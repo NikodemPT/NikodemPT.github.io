@@ -13,13 +13,13 @@ import './App.css'
 
 
 function App() {
-  // Wspólny stan pozwala stronie głównej i kolekcji używać tej samej listy.
+  // Wspólny stan pozwala stronie głównej i kolekcji używać tej samej listy
   const [plants, setPlants] = useState(() => {
     const savedPlants = localStorage.getItem('myPlants')
     return savedPlants ? JSON.parse(savedPlants) : []
   })
 
-  // Zapis listy zachowuje kolekcję po odświeżeniu strony.
+  // Zapis listy zachowuje kolekcję po odświeżeniu strony
   useEffect(() => {
     localStorage.setItem('myPlants', JSON.stringify(plants))
   }, [plants])

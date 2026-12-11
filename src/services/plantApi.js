@@ -26,7 +26,7 @@ export async function getPlants(page = 1, query = '') {
 
     const requestKey = url.toString()
 
-    // Współdzielimy trwające żądanie, aby uniknąć duplikatów przy równoczesnym pobieraniu.
+    // Współdzielimy trwające żądanie, aby uniknąć duplikatów przy równoczesnym pobieraniu
     if (!plantListRequests.has(requestKey)) {
         const request = fetch(url)
             .then(async response => {
