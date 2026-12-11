@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Dashboard from './pages/Dashboard'
 import MyPlants from './pages/MyPlants'
 import PlantDatabase from './pages/PlantDatabase'
-import Navbar from './components/navbar'
+import Navbar from './components/Navbar'
 import './App.css'
 
 
