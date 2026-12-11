@@ -4,7 +4,7 @@
 import { useEffect, useState } from 'react'
 
 // Importuje funkcję pobierającą rośliny z API
-import { getPlants } from '../services/plantApi'
+import { getPlantDetails, getPlants } from '../services/plantApi'
 
 // Funkcja pomocnicza do przetwarzania wartości wymagań pielęgnacyjnych
 function getCareValues(value) {
@@ -13,6 +13,34 @@ function getCareValues(value) {
     .filter(item => item !== null && item !== undefined)
     .map(item => String(item).trim())
     .filter(item => item !== '' && item.toLowerCase() !== 'null')
+}
+
+function formatWatering(value) {
+    const labels = {
+        frequent: 'Częste',
+        average: 'Umiarkowane',
+        minimum: 'Minimalne',
+        none: 'Brak podlewania',
+    }
+    const values = getCareValues(value)
+
+    return values
+        .map(item => labels[item.toLowerCase()] || item)
+        .join(', ')
+}
+
+function formatSunlight(value) {
+    const labels = {
+        'full sun': 'Pełne słońce',
+        'part shade': 'Półcień',
+        'full shade': 'Pełny cień',
+        'filtered shade': 'Pełny cień',
+        'part sun/part shade': 'Słońce / półcień',
+    }
+
+    return getCareValues(value)
+        .map(item => labels[item.toLowerCase()] || item)
+        .join(', ')
 }
 
 // Funkcja generuje unikalne opcje nasłonecznienia na podstawie danych roślin i wybranych wartości
@@ -76,8 +104,19 @@ function PlantDatabase() {
         // Pobieranie roślin, przekazując tekst wyszukiwania
         const results = await getPlants(1, query)
 
+        const detailResults = await Promise.all(
+            results.map(async plant => {
+                try {
+                    const details = await getPlantDetails(plant.id)
+                    return { ...plant, watering: details.watering, sunlight: details.sunlight }
+                } catch {
+                    return plant
+                }
+            })
+        )
+
         // Zapisujemy otrzymane wyniki w stanie komponentu
-        setPlants(results)
+        setPlants(detailResults)
         } catch (err) {
         // Wyświetla informację jeśli pobieranie się nie uda
         setError(err.message || 'Nie udało się pobrać roślin.')
@@ -90,6 +129,7 @@ function PlantDatabase() {
 
     // Pobiera początkową listę roślin po otwarciu strony
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         loadPlants()
     }, [])
 
@@ -243,14 +283,12 @@ function PlantDatabase() {
 
                             <p>
                             <strong>Podlewanie:</strong>{' '}
-                            {plant.watering || 'Brak informacji'}
+                            {formatWatering(plant.watering) || 'Brak informacji'}
                             </p>
 
                             <p>
                             <strong>Nasłonecznienie:</strong>{' '}
-                            {Array.isArray(plant.sunlight)
-                                ? plant.sunlight.join(', ')
-                                : plant.sunlight || 'Brak informacji'}
+                            {formatSunlight(plant.sunlight) || 'Brak informacji'}
                             </p>
                         </div>
                         </article>

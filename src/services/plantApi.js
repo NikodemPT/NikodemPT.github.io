@@ -1,4 +1,5 @@
 const plantListRequests = new Map()
+const plantDetailRequests = new Map()
 
 // Funkcja pobierająca gatunki roślin z API
 export async function getPlants(page = 1, query = '') {
@@ -38,9 +39,6 @@ export async function getPlants(page = 1, query = '') {
                     if (!response.ok) {
                     throw new Error(`Błąd API: ${response.status}`)
                     }
-                else if (!response.ok) {
-                    throw new Error(`Błąd API: ${response.status}`)
-                }
                 return response.json()
             })
             .then(data => data.data || [])
@@ -50,4 +48,36 @@ export async function getPlants(page = 1, query = '') {
     }
 
     return plantListRequests.get(requestKey)
+}
+
+export async function getPlantDetails(id) {
+  const apiKey = import.meta.env.VITE_PERENUAL_API_KEY
+
+  if (!apiKey) {
+    throw new Error('Brak konfiguracji klucza API.')
+  }
+
+  const url = new URL(`https://perenual.com/api/v2/species/details/${id}`)
+  url.searchParams.set('key', apiKey)
+  const requestKey = url.toString()
+
+  if (!plantDetailRequests.has(requestKey)) {
+    const request = fetch(requestKey)
+      .then(async response => {
+        if (response.status === 429) {
+          throw new Error('Przekroczono limit zapytań Perenual. Spróbuj ponownie później.')
+        }
+
+        if (!response.ok) {
+          throw new Error(`Błąd API: ${response.status}`)
+        }
+
+        return response.json()
+      })
+      .finally(() => plantDetailRequests.delete(requestKey))
+
+    plantDetailRequests.set(requestKey, request)
+  }
+
+  return plantDetailRequests.get(requestKey)
 }
