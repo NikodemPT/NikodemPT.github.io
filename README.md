@@ -51,7 +51,7 @@ plant-care/
 │
 ├── src/
 │   ├── components/
-│   │   └── navbar.jsx
+│   │   └── Navbar.jsx
 │   │
 │   ├── pages/
 │   │   ├── Dashboard.jsx
