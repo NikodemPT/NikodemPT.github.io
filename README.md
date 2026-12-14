@@ -32,7 +32,7 @@ cd plant-care
 W terminalu wpisz:
 npm install
 
-W głównym folderze projektu utwórz plik .env.local.
+W głównym folderze projektu utwórz plik .env.local
 
 Dodaj w nim:
 
