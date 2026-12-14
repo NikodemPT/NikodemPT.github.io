@@ -80,3 +80,7 @@ useState – do przechowywania danych i zarządzania stanem komponentów.
 useEffect – do wykonywania operacji po renderowaniu komponentów, np. pobierania danych z API.
 
 BrowserRouter, Routes, Route – do obsługi nawigacji między podstronami.
+
+-------------
+
+Nikodem Bąk
